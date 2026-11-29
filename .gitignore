@@ -34,3 +34,4 @@ misc/release/notes.md
 library/
 postgres/
 .env
+config.yml
