@@ -19,7 +19,7 @@
 }
 
 @theme {
-  --font-sans: 'GoogleSans', sans-serif;
+  --font-sans: 'Comic Sans MS', 'Comic Sans', cursive;
   --font-mono: 'GoogleSansCode', monospace;
 
   --color-logo-red: #fa2921;
