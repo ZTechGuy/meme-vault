@@ -13,7 +13,7 @@
 - [x] Rebrand server: app name (swagger, passkey), emails, i18n
 - [x] Verify full stack runs via docker-compose (server+web+ml+db+redis)
 - [ ] Smoke test: upload image, view thumbnail, search text
-- [ ] Replace all logo assets (favicon, PWA icons, apple touch, design/ logos, @immich/ui Logo component)
+- [ ] Replace all logo assets (favicon, PWA icons, apple touch, design/ logos, @immich/ui Logo component) - generated logo placed in web/static/
 
 ## Milestone 2 — Meme-optimized UX
 - [ ] Dense grid view (compact density default)
