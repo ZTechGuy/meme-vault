@@ -80,6 +80,36 @@ export const openFileUploadDialog = async (options: FileUploadParam = {}) => {
   return fileUploadHandler({ files, albumId });
 };
 
+export const openFileUploadFromClipboard = async (options: FileUploadParam = {}) => {
+  const { albumId } = options;
+  const extensions = uploadManager.getExtensions();
+
+  try {
+    const clipboardItems = await navigator.clipboard.read();
+    const files: File[] = [];
+
+    for (const item of clipboardItems) {
+      for (const type of item.types) {
+        if (type.startsWith('image/') || type.startsWith('video/')) {
+          const blob = await item.getType(type);
+          const ext = type.split('/')[1] || 'png';
+          const file = new File([blob], `clipboard-${Date.now()}.`, { type });
+          files.push(file);
+        }
+      }
+    }
+
+    if (files.length === 0) {
+      return [];
+    }
+
+    return fileUploadHandler({ files, albumId });
+  } catch (error) {
+    console.log('Error reading clipboard', error);
+    return [];
+  }
+};
+
 type FileUploadHandlerParams = Omit<FileUploaderParams, 'deviceAssetId' | 'assetFile'> & {
   files: File[];
 };

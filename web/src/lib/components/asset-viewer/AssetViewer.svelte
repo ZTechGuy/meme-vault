@@ -478,6 +478,9 @@
   {@attach shortcuts([
     { shortcut: { key: 'ArrowUp' }, onShortcut: () => navigateStack('previous') },
     { shortcut: { key: 'ArrowDown' }, onShortcut: () => navigateStack('next') },
+    { shortcut: { key: 'ArrowLeft' }, onShortcut: () => navigateAsset('previous') },
+    { shortcut: { key: 'ArrowRight' }, onShortcut: () => navigateAsset('next') },
+    { shortcut: { key: 'Escape' }, onShortcut: () => onClose?.(stack?.primaryAssetId ?? asset.id) },
   ])}
 ></svelte:document>
 

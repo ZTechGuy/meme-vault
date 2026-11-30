@@ -1,5 +1,6 @@
 <script lang="ts">
   import { assetViewerManager } from '#lib/managers/asset-viewer-manager.svelte.ts';
+  import { openFileUploadFromClipboard } from '#lib/utils/file-uploader.ts';
   import type { Snippet } from 'svelte';
   import { page } from '$app/state';
   import UploadCover from './DragAndDropUploadOverlay.svelte';
@@ -9,6 +10,20 @@
   }
 
   let { children }: Props = $props();
+
+  const handlePaste = (event: ClipboardEvent) => {
+    const target = event.target as HTMLElement;
+    if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) {
+      return;
+    }
+    const items = event.clipboardData?.items;
+    if (!items) return;
+    const hasMedia = Array.from(items).some((item) => item.type.startsWith('image/') || item.type.startsWith('video/'));
+    if (hasMedia) {
+      event.preventDefault();
+      void openFileUploadFromClipboard();
+    }
+  };
 
   // $page.data.asset is loaded by route specific +page.ts loaders if that
   // route contains the assetId path.
@@ -22,6 +37,8 @@
     assetViewerManager.gridScrollTarget = { at: asset };
   });
 </script>
+
+<svelte:window onpaste={handlePaste} />
 
 <div class:display-none={assetViewerManager.isViewing}>
   {@render children?.()}
