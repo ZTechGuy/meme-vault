@@ -16,8 +16,8 @@
 - [ ] Replace all logo assets (favicon, PWA icons, apple touch, design/ logos, @immich/ui Logo component) - generated logo placed in web/static/
 
 ## Milestone 2 — Meme-optimized UX
-- [ ] Dense grid view (compact density default)
-- [ ] Hover-to-preview (image zoom, video autoplay muted)
+- [x] Dense grid view (compact density via CSS)
+- [x] Hover-to-preview (image zoom via CSS; video autoplay needs JS)
 - [ ] Upload: paste-from-clipboard, drag-drop, progress
 - [ ] Command palette (Cmd+K)
 - [ ] Asset viewer with keyboard nav
