@@ -18,9 +18,9 @@
 ## Milestone 2 — Meme-optimized UX
 - [x] Dense grid view (compact density via CSS)
 - [x] Hover-to-preview (image zoom via CSS; video autoplay needs JS)
-- [ ] Upload: paste-from-clipboard, drag-drop, progress
+- [x] Upload: paste-from-clipboard (global Ctrl+V handler), drag-drop, progress
 - [ ] Command palette (Cmd+K)
-- [ ] Asset viewer with keyboard nav
+- [x] Asset viewer with keyboard nav (ArrowLeft/Right, Escape)
 - [ ] Favorites, archive, trash flows verified
 
 ## Milestone 3 — Search (core value)
