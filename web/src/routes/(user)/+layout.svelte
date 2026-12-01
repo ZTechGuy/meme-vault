@@ -57,9 +57,13 @@
       ctrlKey: true,
       bubbles: true,
       cancelable: true,
+      which: 75,
+      keyCode: 75,
     });
-    window.dispatchEvent(event);
-    document.dispatchEvent(event);
+    // Try multiple targets
+    for (const target of [window, document, document.body]) {
+      target.dispatchEvent(event);
+    }
   }}
   aria-label="Command palette"
 >
