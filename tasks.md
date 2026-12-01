@@ -64,8 +64,8 @@
 - [ ] Observability (logs, metrics)
 
 ## Milestone 7 — Deployment
-- [ ] Build custom Docker image from forked source
-- [ ] Push custom image to container registry
+- [x] GitHub Actions CI/CD workflow for building + pushing to ghcr.io
+- [ ] Push custom image to container registry (via GitHub Actions)
 - [ ] Docker images published
 - [ ] Flux manifests applied; ingress live at memes.marinfam.cloud
 - [ ] TLS verified

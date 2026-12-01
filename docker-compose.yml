@@ -11,7 +11,7 @@ name: meme-vault
 services:
   meme-vault-server:
     container_name: meme-vault_server
-    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
+    image: ghcr.io/ztechguy/meme-vault-server:latest
     volumes:
       - ${UPLOAD_LOCATION}:/data
       - /etc/localtime:/etc/localtime:ro
