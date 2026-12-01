@@ -12,7 +12,7 @@ It is deployed for a single household/community at **https://memes.marinfam.clou
 
 ## User Personas
 
-- **Collector (primary):** Saves memes from chats/Reddit/Twitter. Wants instant upload from clipboard/share sheet, automatic OCR + tagging, and "find that meme I saw last week" search.
+- **Collector (primary, mobile):** Saves memes from chats/Reddit/Twitter on their phone. Wants instant upload from share sheet/clipboard, automatic OCR + tagging, and "find that meme I saw last week" search. Mobile is the primary device.
 - **Sharer:** Finds a meme and re-shares it in 1-2 taps (copy image, copy link, share sheet). Cares about speed and clean URLs.
 - **Curator:** Builds themed collections ("reaction memes", "work memes") and removes duplicates. Cares about bulk ops and tagging.
 - **Admin (owner):** Manages users, storage, backups, ML models. Single admin initially.
@@ -69,6 +69,20 @@ It is deployed for a single household/community at **https://memes.marinfam.clou
 - Share link creation < 1s; image copy-to-clipboard < 500ms.
 - Zero data loss across upgrades (backup/restore tested).
 - Lighthouse performance ≥ 90 on meme grid view.
+
+## Mobile-First Design Principle
+
+**Meme-Vault is mobile-first.** The primary use case is capturing, searching, and sharing memes from a phone. Desktop is a secondary target. All features must work on mobile before desktop.
+
+Key implications:
+- Touch targets >= 44px
+- No hover-dependent interactions (use tap/long-press alternatives)
+- No keyboard-shortcut-only features (provide touch alternatives)
+- Responsive grid: 2-3 columns on mobile, 4-6 on tablet, 6-10 on desktop
+- Bottom navigation on mobile (not sidebar)
+- Swipe gestures for navigation (already implemented in asset viewer)
+- Clipboard upload via long-press on upload button (mobile) or Ctrl+V (desktop)
+- Command palette accessible via floating action button on mobile
 
 ## Non-Functional Requirements
 

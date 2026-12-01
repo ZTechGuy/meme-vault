@@ -77,6 +77,24 @@
 - Button, Input, Select, Modal, Toast, Dropdown, ContextMenu, Badge, Skeleton, EmptyState, VirtualGrid, MediaPreview, UploadDropzone, SearchBar, FilterPanel, TagInput, ShareModal, ConfirmDialog.
 - All components: dark mode default (memes viewed in dark), light mode available.
 
+## Mobile-First Layout Conventions
+
+**Mobile (< 768px):**
+- BottomNav (4-5 items: Home, Search, Upload, Albums, Profile)
+- TopBar: compact (logo + search icon + user avatar)
+- Grid: 2-3 columns, compact thumbnails
+- Filters: bottom sheet
+- Asset viewer: full-screen, swipe for prev/next
+- Upload: floating action button (FAB) with long-press for clipboard
+
+**Tablet (768-1024px):**
+- SideNav (collapsible) or TopBar + bottom tabs
+- Grid: 4-6 columns
+
+**Desktop (> 1024px):**
+- SideNav (expanded) + TopBar
+- Grid: 6-10 columns
+
 ## Layout Conventions
 
 - Desktop: TopBar + SideNav (collapsible) + main content.

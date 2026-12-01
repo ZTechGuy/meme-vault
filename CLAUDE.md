@@ -95,6 +95,18 @@
 - Redis: session, job status, (optional) search query results.
 - Never cache user-specific data longer than session TTL.
 
+## Mobile-First Patterns
+
+- **Touch targets:** Minimum 44x44px for all interactive elements
+- **No hover-only interactions:** Every hover action needs a tap/long-press alternative
+- **Responsive breakpoints:** sm 640, md 768, lg 1024, xl 1280 (mobile-first: start small, scale up)
+- **Bottom navigation:** Use BottomNav on mobile, SideNav on desktop
+- **Swipe gestures:** Asset viewer uses swipe for prev/next (already implemented)
+- **Clipboard upload:** Long-press upload button on mobile, Ctrl+V on desktop
+- **Command palette:** Floating action button on mobile, Cmd+K on desktop
+- **Grid density:** 2 cols mobile, 3-4 tablet, 6-10 desktop
+- **Testing:** All features must be tested on mobile viewport (375px width minimum)
+
 ## Anti-Patterns (Don't)
 
 - Hand-edit generated files (OpenAPI, SQL, Dart).

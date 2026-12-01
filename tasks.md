@@ -18,10 +18,15 @@
 ## Milestone 2 — Meme-optimized UX
 - [x] Dense grid view (compact density via CSS)
 - [x] Hover-to-preview (image zoom via CSS; video autoplay muted via playVideoThumbnailOnHover pref)
+- [ ] Hover-to-preview mobile alternative (tap to preview, long-press for full view)
+- [ ] Mobile paste upload (long-press upload button)
 - [x] Upload: paste-from-clipboard (global Ctrl+V handler, mobile + desktop), drag-drop, progress
 - [x] Command palette (Cmd+K) - built into @immich/ui, already available
 - [x] Asset viewer with keyboard nav (ArrowLeft/Right, Escape)
 - [x] Favorites, archive, trash flows verified (routes exist, inherited from Immich)
+- [ ] Mobile navigation (bottom nav bar, swipe gestures)
+- [ ] Mobile upload (share sheet integration, camera capture)
+- [ ] Responsive grid (2-3 cols mobile, 4-6 tablet, 6-10 desktop)
 
 ## Milestone 3 — Search (core value)
 - [ ] Confirm OCR pipeline runs on upload (ML service)
@@ -99,6 +104,17 @@
 - [ ] Tag-based filtering with auto-suggested tags from OCR
 - [ ] Date range + tag + type filters
 - [ ] Saved searches / search history
+
+## Milestone 10 — Mobile-First Polish
+- [ ] Touch targets >= 44px on all interactive elements
+- [ ] No hover-only interactions (tap/long-press alternatives)
+- [ ] Bottom navigation on mobile (not sidebar)
+- [ ] Swipe gestures for all navigation
+- [ ] PWA manifest + service worker for offline
+- [ ] Mobile clipboard upload (long-press)
+- [ ] Mobile command palette (floating action button)
+- [ ] Responsive images (srcset for mobile)
+- [ ] Mobile performance (lazy loading, virtual scroll)
 
 ## Tracking Conventions
 - Check a box when merged to `main`, not when started.
