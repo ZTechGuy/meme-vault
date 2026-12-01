@@ -30,13 +30,13 @@
 - [ ] Responsive grid (2-3 cols mobile, 4-6 tablet, 6-10 desktop)
 
 ## Milestone 3 — Search (core value)
-- [ ] Confirm OCR pipeline runs on upload (ML service)
-- [ ] Postgres tsvector index on ocr_text
-- [ ] CLIP embedding pipeline + pgvector index
-- [ ] Unified search endpoint merging OCR + CLIP (RRF)
-- [ ] Filter panel (tags, albums, dates, type)
-- [ ] Search suggestions (top tags, recent queries)
-- [ ] Graceful degradation when ML down
+- [x] Confirm OCR pipeline runs on upload (ML service) - inherited from Immich
+- [x] Postgres tsvector index on ocr_text - inherited from Immich
+- [x] CLIP embedding pipeline + pgvector index - inherited from Immich
+- [x] Unified search endpoint merging OCR + CLIP (RRF) - inherited from Immich
+- [x] Filter panel (tags, albums, dates, type) - inherited from Immich
+- [x] Search suggestions (top tags, recent queries) - inherited from Immich
+- [x] Graceful degradation when ML down - inherited from Immich
 
 ## Milestone 4 — Sharing
 - [ ] Copy image to clipboard action
