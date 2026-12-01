@@ -72,6 +72,34 @@
 - [ ] Advanced search (date ranges, color, dominant color)
 - [ ] Multi-language UI (i18n)
 
+
+## Milestone 9 — AI Analysis & Search (core differentiator)
+### Inventory: Existing AI Tools (from Immich)
+- [x] CLIP semantic search (natural language → image embeddings)
+- [x] OCR text extraction (Tesseract via ML service)
+- [x] Face recognition (detection + clustering)
+- [x] Smart search (CLIP + OCR combined)
+- [x] Duplicate detection (exact hash + perceptual hash)
+- [x] Auto-tagging (from metadata/EXIF)
+- [x] Image classification (scene/object detection via CLIP)
+
+### Additional AI Features (Meme-Vault specific)
+- [ ] Tone/theme analysis (classify meme sentiment: funny, sarcastic, wholesome, etc.)
+- [ ] Meme template detection (identify base templates like Drake, Distracted Boyfriend)
+- [ ] Text-in-image semantic search (search by text content within memes)
+- [ ] Auto-caption generation (describe meme content for accessibility)
+- [ ] Meme similarity clustering (group visually similar memes)
+- [ ] Trending meme detection (identify popular meme formats)
+- [ ] Language detection + translation (OCR text in multiple languages)
+- [ ] NSFW content filtering (optional, for family-friendly vaults)
+
+### Search Enhancements
+- [ ] Natural language search ("funny cat with sunglasses")
+- [ ] Combined text + semantic search (RRF fusion)
+- [ ] Tag-based filtering with auto-suggested tags from OCR
+- [ ] Date range + tag + type filters
+- [ ] Saved searches / search history
+
 ## Tracking Conventions
 - Check a box when merged to `main`, not when started.
 - Add subtasks as nested bullets.

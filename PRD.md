@@ -32,6 +32,26 @@ It is deployed for a single household/community at **https://memes.marinfam.clou
 7. **Auth:** Email/password + OAuth (optional), multi-user with sharing.
 8. **Admin:** Storage stats, user management, backup/restore, job queue UI.
 
+## AI & Search Capabilities
+
+### Existing (from Immich, retained)
+- CLIP semantic search (natural language → image embeddings)
+- OCR text extraction (Tesseract)
+- Face recognition (detection + clustering)
+- Smart search (CLIP + OCR combined)
+- Duplicate detection (exact hash + perceptual hash)
+- Auto-tagging (from metadata/EXIF)
+- Image classification (scene/object detection via CLIP)
+
+### Planned (Meme-Vault specific)
+- Tone/theme analysis (classify meme sentiment)
+- Meme template detection (identify base templates)
+- Text-in-image semantic search
+- Auto-caption generation (accessibility)
+- Meme similarity clustering
+- Language detection + translation
+- NSFW content filtering (optional)
+
 ## Scope Boundaries / Out of Scope (MVP)
 
 - No meme *generator*/editor (caption overlay editor) in MVP — capture & search first.
