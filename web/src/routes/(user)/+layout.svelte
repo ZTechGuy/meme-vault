@@ -49,7 +49,16 @@
 <button
   class="fixed bottom-20 end-4 z-50 flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-lg md:hidden"
   onclick={() => {
-    const event = new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true, bubbles: true });
+    // Dispatch synthetic Cmd+K to trigger @immich/ui command palette
+    const event = new KeyboardEvent('keydown', {
+      key: 'k',
+      code: 'KeyK',
+      metaKey: true,
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    window.dispatchEvent(event);
     document.dispatchEvent(event);
   }}
   aria-label="Command palette"
