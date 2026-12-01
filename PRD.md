@@ -46,11 +46,19 @@ It is deployed for a single household/community at **https://memes.marinfam.clou
 ### Planned (Meme-Vault specific)
 - Tone/theme analysis (classify meme sentiment)
 - Meme template detection (identify base templates)
+- Meme template library (use images as templates for creating new memes)
+- Template-based meme generator (overlay text on template images)
 - Text-in-image semantic search
 - Auto-caption generation (accessibility)
 - Meme similarity clustering
 - Language detection + translation
 - NSFW content filtering (optional)
+
+## Future Features (Post-MVP)
+
+- Meme template library: use stored images as templates for creating new memes
+- Template-based meme generator: overlay text on template images
+- AI-powered template suggestion based on meme content
 
 ## Scope Boundaries / Out of Scope (MVP)
 

@@ -94,6 +94,8 @@
 ### Additional AI Features (Meme-Vault specific)
 - [ ] Tone/theme analysis (classify meme sentiment: funny, sarcastic, wholesome, etc.)
 - [ ] Meme template detection (identify base templates like Drake, Distracted Boyfriend)
+- [ ] Meme template library (use images as templates for creating new memes)
+- [ ] Template-based meme generator (overlay text on template images)
 - [ ] Text-in-image semantic search (search by text content within memes)
 - [ ] Auto-caption generation (describe meme content for accessibility)
 - [ ] Meme similarity clustering (group visually similar memes)
