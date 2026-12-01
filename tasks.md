@@ -48,12 +48,12 @@
 - [x] Album sharing (already in Immich)
 
 ## Milestone 5 — Dedup & Organization
-- [ ] Perceptual hash computation on upload
-- [ ] Duplicate grouping endpoint
-- [ ] Duplicates review UI (keep/merge/delete)
-- [ ] Soft-delete + 30d trash + purge
-- [ ] Tag suggestions from OCR keywords
-- [ ] Bulk tag/album operations
+- [ ] Perceptual hash computation on upload (needs implementation - Immich only has exact hash)
+- [x] Duplicate grouping endpoint (inherited from Immich)
+- [x] Duplicates review UI (keep/merge/delete) (inherited from Immich)
+- [x] Soft-delete + 30d trash + purge (inherited from Immich)
+- [ ] Tag suggestions from OCR keywords (needs implementation)
+- [x] Bulk tag/album operations (inherited from Immich)
 
 ## Milestone 6 — Admin & Ops
 - [ ] Admin dashboard (users, storage, jobs)
