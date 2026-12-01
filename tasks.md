@@ -4,7 +4,8 @@
 - [x] Fork immich-app/immich → ZTechGuy/meme-vault
 - [x] Rename repo to meme-vault
 - [x] Clone locally and verify build
-- [ ] Add `upstream` remote for syncing immich
+- [x] Add `upstream` remote for syncing immich
+- [ ] Set up Immich dev compose for iterative development (hot-reload)
 - [ ] CI: build & push images on main
 - [x] Docker compose with Traefik labels for memes.marinfam.cloud
 
@@ -63,6 +64,8 @@
 - [ ] Observability (logs, metrics)
 
 ## Milestone 7 — Deployment
+- [ ] Build custom Docker image from forked source
+- [ ] Push custom image to container registry
 - [ ] Docker images published
 - [ ] Flux manifests applied; ingress live at memes.marinfam.cloud
 - [ ] TLS verified

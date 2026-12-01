@@ -142,6 +142,63 @@
 - BullMQ: https://docs.bullmq.io
 - Immich source: https://github.com/immich-app/immich
 
+## Development Setup (Immich Dev Mode)
+
+For iterative development, use the Immich dev compose setup:
+
+```bash
+cd docker/
+cp example.env .env  # configure as needed
+docker compose -f docker-compose.dev.yml up -d
+```
+
+This mounts the source code into the container for hot-reload. Changes to
+Svelte/TypeScript files are reflected without rebuilding the Docker image.
+
+**Important:** The dev setup requires `mise` and `pnpm` inside the container.
+The `immich-init` service handles dependency installation on first run.
+
+**For production deployment:** Build from source using `server/Dockerfile` and
+push to a container registry. See Milestone 7 in tasks.md.
+
+## Development Setup (Immich Dev Mode)
+
+For iterative development, use the Immich dev compose setup:
+
+```bash
+cd docker/
+cp example.env .env  # configure as needed
+docker compose -f docker-compose.dev.yml up -d
+```
+
+This mounts the source code into the container for hot-reload. Changes to
+Svelte/TypeScript files are reflected without rebuilding the Docker image.
+
+**Important:** The dev setup requires `mise` and `pnpm` inside the container.
+The `immich-init` service handles dependency installation on first run.
+
+**For production deployment:** Build from source using `server/Dockerfile` and
+push to a container registry. See Milestone 7 in tasks.md.
+
+## Development Setup (Immich Dev Mode)
+
+For iterative development, use the Immich dev compose setup:
+
+```bash
+cd docker/
+cp example.env .env  # configure as needed
+docker compose -f docker-compose.dev.yml up -d
+```
+
+This mounts the source code into the container for hot-reload. Changes to
+Svelte/TypeScript files are reflected without rebuilding the Docker image.
+
+**Important:** The dev setup requires `mise` and `pnpm` inside the container.
+The `immich-init` service handles dependency installation on first run.
+
+**For production deployment:** Build from source using `server/Dockerfile` and
+push to a container registry. See Milestone 7 in tasks.md.
+
 ## Fork Maintenance
 
 - Upstream remote: `git remote add upstream https://github.com/immich-app/immich.git` (already done).
