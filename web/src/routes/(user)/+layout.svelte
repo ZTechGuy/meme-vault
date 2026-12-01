@@ -21,7 +21,7 @@
     const hasMedia = Array.from(items).some((item) => item.type.startsWith('image/') || item.type.startsWith('video/'));
     if (hasMedia) {
       event.preventDefault();
-      void openFileUploadFromClipboard();
+      void openFileUploadFromClipboard({ clipboardData: event.clipboardData });
     }
   };
 

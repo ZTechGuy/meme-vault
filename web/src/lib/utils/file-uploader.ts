@@ -80,21 +80,37 @@ export const openFileUploadDialog = async (options: FileUploadParam = {}) => {
   return fileUploadHandler({ files, albumId });
 };
 
-export const openFileUploadFromClipboard = async (options: FileUploadParam = {}) => {
-  const { albumId } = options;
+export const openFileUploadFromClipboard = async (options: FileUploadParam & { clipboardData?: DataTransfer | null } = {}) => {
+  const { albumId, clipboardData } = options;
   const extensions = uploadManager.getExtensions();
+  const files: File[] = [];
 
   try {
-    const clipboardItems = await navigator.clipboard.read();
-    const files: File[] = [];
+    // Prefer clipboard data from paste event (works on mobile)
+    if (clipboardData?.items) {
+      for (const item of Array.from(clipboardData.items)) {
+        if (item.type.startsWith('image/') || item.type.startsWith('video/')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            const ext = item.type.split('/')[1] || 'png';
+            const file = new File([blob], `clipboard-${Date.now()}.${ext}`, { type: item.type });
+            files.push(file);
+          }
+        }
+      }
+    }
 
-    for (const item of clipboardItems) {
-      for (const type of item.types) {
-        if (type.startsWith('image/') || type.startsWith('video/')) {
-          const blob = await item.getType(type);
-          const ext = type.split('/')[1] || 'png';
-          const file = new File([blob], `clipboard-${Date.now()}.`, { type });
-          files.push(file);
+    // Fallback to navigator.clipboard API (desktop)
+    if (files.length === 0 && navigator.clipboard?.read) {
+      const clipboardItems = await navigator.clipboard.read();
+      for (const item of clipboardItems) {
+        for (const type of item.types) {
+          if (type.startsWith('image/') || type.startsWith('video/')) {
+            const blob = await item.getType(type);
+            const ext = type.split('/')[1] || 'png';
+            const file = new File([blob], `clipboard-${Date.now()}.${ext}`, { type });
+            files.push(file);
+          }
         }
       }
     }
