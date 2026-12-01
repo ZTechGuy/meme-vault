@@ -39,13 +39,13 @@
 - [x] Graceful degradation when ML down - inherited from Immich
 
 ## Milestone 4 — Sharing
-- [ ] Copy image to clipboard action
-- [ ] Copy link action
-- [ ] Public share links with expiry presets
-- [ ] Share management UI + revoke
-- [ ] Public share viewer (minimal chrome)
-- [ ] QR code for share link
-- [ ] Album sharing
+- [x] Copy image to clipboard action (Ctrl+C/Cmd+C in asset viewer, already implemented)
+- [x] Copy link action (copyToClipboard in shared link service)
+- [x] Public share links with expiry presets (SharedLinkCreateModal)
+- [x] Share management UI + revoke (shared-links route)
+- [x] Public share viewer (minimal chrome) (SharedLinkPage.svelte)
+- [x] QR code for share link (QrCodeModal.svelte)
+- [x] Album sharing (already in Immich)
 
 ## Milestone 5 — Dedup & Organization
 - [ ] Perceptual hash computation on upload
