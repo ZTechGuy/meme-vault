@@ -49,21 +49,24 @@
 <button
   class="fixed bottom-20 end-4 z-50 flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-lg md:hidden"
   onclick={() => {
-    // Dispatch synthetic Cmd+K to trigger @immich/ui command palette
+    // Try dispatching Ctrl+K (works on more browsers than Meta+K)
     const event = new KeyboardEvent('keydown', {
       key: 'k',
       code: 'KeyK',
-      metaKey: true,
       ctrlKey: true,
       bubbles: true,
       cancelable: true,
-      which: 75,
-      keyCode: 75,
     });
-    // Try multiple targets
-    for (const target of [window, document, document.body]) {
-      target.dispatchEvent(event);
-    }
+    document.dispatchEvent(event);
+    // Also try Meta+K
+    const event2 = new KeyboardEvent('keydown', {
+      key: 'k',
+      code: 'KeyK',
+      metaKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    document.dispatchEvent(event2);
   }}
   aria-label="Command palette"
 >
