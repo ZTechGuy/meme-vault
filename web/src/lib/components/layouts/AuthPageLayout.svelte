@@ -14,7 +14,7 @@
 
 <section class="relative isolate flex min-h-dvh min-w-dvw items-center justify-center">
   {#if withBackdrop}
-    <div class="absolute -z-10 flex size-full place-content-center place-items-center">
+    <div class="absolute -z-10 flex size-full place-content-center place-items-center pointer-events-none">
       <img
         src="/meme-vault-logo.png"
         class="mx-auto mb-2 h-full max-w-(--breakpoint-md) overflow-hidden antialiased"
