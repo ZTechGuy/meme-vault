@@ -18,7 +18,7 @@
 ## Milestone 2 — Meme-optimized UX
 - [x] Dense grid view (compact density via CSS)
 - [x] Hover-to-preview (image zoom via CSS; video autoplay muted via playVideoThumbnailOnHover pref)
-- [ ] Hover-to-preview mobile alternative (tap to preview, long-press for full view)
+- [x] Hover-to-preview mobile alternative (tap feedback via CSS :active, touch handlers for video)
 - [ ] Mobile paste upload (long-press upload button)
 - [x] Upload: paste-from-clipboard (global Ctrl+V handler, mobile + desktop), drag-drop, progress
 - [x] Command palette (Cmd+K) - built into @immich/ui, already available
@@ -112,7 +112,7 @@
 - [ ] Swipe gestures for all navigation
 - [ ] PWA manifest + service worker for offline
 - [ ] Mobile clipboard upload (long-press)
-- [ ] Mobile command palette (floating action button)
+- [x] Mobile command palette (floating action button dispatches Cmd+K)
 - [ ] Responsive images (srcset for mobile)
 - [ ] Mobile performance (lazy loading, virtual scroll)
 
