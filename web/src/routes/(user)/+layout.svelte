@@ -45,6 +45,20 @@
 </div>
 <UploadCover />
 
+<!-- Mobile command palette FAB -->
+<button
+  class="fixed bottom-20 end-4 z-50 flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-lg md:hidden"
+  onclick={() => {
+    const event = new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true, bubbles: true });
+    document.dispatchEvent(event);
+  }}
+  aria-label="Command palette"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+  </svg>
+</button>
+
 <style>
   :root {
     overscroll-behavior: none;

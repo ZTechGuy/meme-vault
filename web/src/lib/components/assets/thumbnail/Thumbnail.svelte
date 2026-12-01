@@ -124,6 +124,22 @@
     onMouseEvent?.({ isMouseOver: false, selectedGroupIndex: groupIndex });
   };
 
+  // Mobile: tap to preview video
+  const onTouchStart = () => {
+    if (!usingMobileDevice) return;
+    mouseOver = true;
+    onMouseEvent?.({ isMouseOver: true, selectedGroupIndex: groupIndex });
+  };
+
+  const onTouchEnd = () => {
+    if (!usingMobileDevice) return;
+    // Delay reset to allow video to play briefly
+    setTimeout(() => {
+      mouseOver = false;
+      onMouseEvent?.({ isMouseOver: false, selectedGroupIndex: groupIndex });
+    }, 3000);
+  };
+
   let timer: ReturnType<typeof setTimeout> | null = null;
 
   const preventContextMenu = (evt: Event) => evt.preventDefault();
@@ -215,6 +231,8 @@
   style:height="{height}px"
   onmouseenter={onMouseEnter}
   onmouseleave={onMouseLeave}
+  ontouchstart={onTouchStart}
+  ontouchend={onTouchEnd}
   {@attach longPress({ onLongPress: () => onSelect?.($state.snapshot(asset)) })}
   onkeydown={(evt) => {
     if (evt.key === 'Enter') {
