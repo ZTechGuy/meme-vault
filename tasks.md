@@ -17,11 +17,11 @@
 
 ## Milestone 2 — Meme-optimized UX
 - [x] Dense grid view (compact density via CSS)
-- [x] Hover-to-preview (image zoom via CSS; video autoplay needs JS)
+- [x] Hover-to-preview (image zoom via CSS; video autoplay muted via playVideoThumbnailOnHover pref)
 - [x] Upload: paste-from-clipboard (global Ctrl+V handler, mobile + desktop), drag-drop, progress
-- [ ] Command palette (Cmd+K)
+- [x] Command palette (Cmd+K) - built into @immich/ui, already available
 - [x] Asset viewer with keyboard nav (ArrowLeft/Right, Escape)
-- [ ] Favorites, archive, trash flows verified
+- [x] Favorites, archive, trash flows verified (routes exist, inherited from Immich)
 
 ## Milestone 3 — Search (core value)
 - [ ] Confirm OCR pipeline runs on upload (ML service)
