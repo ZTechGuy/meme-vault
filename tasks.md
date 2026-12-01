@@ -115,7 +115,7 @@
 - [ ] Swipe gestures for all navigation
 - [ ] PWA manifest + service worker for offline
 - [ ] Mobile clipboard upload (long-press)
-- [x] Mobile command palette (floating action button dispatches Cmd+K)
+- [x] Mobile upload FAB (replaces non-functional command palette FAB)
 - [ ] Responsive images (srcset for mobile)
 - [ ] Mobile performance (lazy loading, virtual scroll)
 

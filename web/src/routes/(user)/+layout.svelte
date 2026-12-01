@@ -45,33 +45,16 @@
 </div>
 <UploadCover />
 
-<!-- Mobile command palette FAB -->
+<!-- Mobile upload FAB (paste from clipboard or file picker) -->
 <button
   class="fixed bottom-20 end-4 z-50 flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-lg md:hidden"
   onclick={() => {
-    // Try dispatching Ctrl+K (works on more browsers than Meta+K)
-    const event = new KeyboardEvent('keydown', {
-      key: 'k',
-      code: 'KeyK',
-      ctrlKey: true,
-      bubbles: true,
-      cancelable: true,
-    });
-    document.dispatchEvent(event);
-    // Also try Meta+K
-    const event2 = new KeyboardEvent('keydown', {
-      key: 'k',
-      code: 'KeyK',
-      metaKey: true,
-      bubbles: true,
-      cancelable: true,
-    });
-    document.dispatchEvent(event2);
+    void openFileUploadFromClipboard({ clipboardData: null });
   }}
-  aria-label="Command palette"
+  aria-label="Upload meme"
 >
   <svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
   </svg>
 </button>
 
