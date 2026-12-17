@@ -45,7 +45,7 @@ services:
     container_name: meme-vault_machine_learning
     image: ghcr.io/ztechguy/meme-vault-machine-learning:latest
     volumes:
-      - model-cache:/cache
+      - ./model-cache:/cache
     env_file:
       - .env
     environment:
@@ -75,9 +75,6 @@ services:
     restart: always
     healthcheck:
       disable: false
-
-volumes:
-  model-cache:
 
 networks:
   proxy:
