@@ -80,5 +80,5 @@ export const generateAutoCaption = (imageEmbedding: number[], captionEmbeddings:
   }
 
   // Only return a caption if confidence is above threshold
-  return bestScore > 0.1 ? bestCaption : null;
+  return bestScore > 0.05 ? bestCaption : null;
 };

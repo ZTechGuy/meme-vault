@@ -56,5 +56,5 @@ export const classifyTone = (imageEmbedding: number[], toneEmbeddings: Map<strin
   }
 
   // Only return a tone if confidence is above threshold
-  return bestScore > 0.15 ? bestTone : null;
+  return bestScore > 0.1 ? bestTone : null;
 };

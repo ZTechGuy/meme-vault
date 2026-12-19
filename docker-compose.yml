@@ -37,7 +37,7 @@ services:
       - "traefik.http.routers.meme-vault.rule=Host(`memes.marinfam.cloud`)"
       - "traefik.http.routers.meme-vault.entrypoints=websecure"
       - "traefik.http.routers.meme-vault.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.meme-vault.middlewares=authentik@file,security-headers@file"
+      - "traefik.http.routers.meme-vault.middlewares=security-headers@file"
       - "traefik.http.services.meme-vault.loadbalancer.server.port=2283"
       - "traefik.docker.network=proxy"
 
