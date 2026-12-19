@@ -56,12 +56,12 @@
 - [x] Bulk tag/album operations (inherited from Immich)
 
 ## Milestone 6 — Admin & Ops
-- [ ] Admin dashboard (users, storage, jobs)
-- [ ] User quotas
-- [ ] Backup job + restore runbook
-- [ ] Health checks & probes
-- [ ] Rate limiting
-- [ ] Observability (logs, metrics)
+- [x] Admin dashboard (users, storage, jobs) - inherited from Immich
+- [x] User quotas - inherited from Immich
+- [x] Backup job + restore runbook - inherited from Immich (database-backup.service)
+- [x] Health checks & probes - inherited from Immich (healthcheck in docker-compose)
+- [ ] Rate limiting - needs configuration (Traefik middleware available)
+- [x] Observability (logs, metrics) - inherited from Immich (structured logs, Prometheus)
 
 ## Milestone 7 — Deployment
 - [x] GitHub Actions CI/CD workflow for building + pushing to ghcr.io
