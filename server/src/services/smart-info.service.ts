@@ -7,10 +7,12 @@ import { BaseService } from 'src/services/base.service.js';
 import type { JobOf } from 'src/types.js';
 import { batched, getCLIPModelInfo, isSmartSearchEnabled } from 'src/utils/misc.js';
 import { classifyTone, cosineSimilarity, parseEmbedding, TONE_CATEGORIES } from 'src/utils/tone-analysis.js';
+import { CAPTION_TEMPLATES, generateAutoCaption } from 'src/utils/auto-caption.js';
 import { upsertTags } from 'src/utils/tag.js';
 
 // Cache for tone text embeddings (computed once per process)
 let cachedToneEmbeddings: Map<string, number[]> | null = null;
+let cachedCaptionEmbeddings: Map<string, number[]> | null = null;
 
 @Injectable()
 export class SmartInfoService extends BaseService {
@@ -142,6 +144,28 @@ export class SmartInfoService extends BaseService {
           const tags = await upsertTags(this.tagRepository, { userId: asset.ownerId, tags: [tone] });
           await this.tagRepository.replaceAssetTags(asset.id, tags.map((tag) => tag.id));
           this.logger.debug('Classified tone as ' + tone + ' for ' + asset.id);
+        }
+
+        // Meme-Vault: Auto-caption generation using CLIP zero-shot
+        try {
+          if (!cachedCaptionEmbeddings) {
+            cachedCaptionEmbeddings = new Map<string, number[]>();
+            for (const caption of CAPTION_TEMPLATES) {
+              const textEmb = await this.machineLearningRepository.encodeText(caption, {
+                modelName: machineLearning.clip.modelName,
+                language: 'en',
+              });
+              cachedCaptionEmbeddings.set(caption, parseEmbedding(textEmb));
+            }
+          }
+          const caption = generateAutoCaption(imageEmbedding, cachedCaptionEmbeddings);
+          if (caption) {
+            this.logger.debug('Auto-caption for ' + asset.id + ': ' + caption);
+            // Store caption as a tag for searchability
+            await upsertTags(this.tagRepository, { userId: asset.ownerId, tags: ['caption:' + caption] });
+          }
+        } catch (error) {
+          this.logger.warn('Failed to generate auto-caption for ' + asset.id + ': ' + error);
         }
       }
     } catch (error) {
