@@ -114,6 +114,9 @@ export class AssetTable {
   @Column({ type: 'bytea', nullable: true })
   thumbhash!: Buffer | null;
 
+  @Column({ type: 'text', nullable: true })
+  perceptualHash!: string | null;
+
   @Column({ type: 'boolean', default: false })
   isOffline!: Generated<boolean>;
 

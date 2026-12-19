@@ -5,6 +5,8 @@ import { OCR } from 'src/repositories/machine-learning.repository.js';
 import { BaseService } from 'src/services/base.service.js';
 import type { JobOf } from 'src/types.js';
 import { tokenizeForSearch } from 'src/utils/database.js';
+import { suggestTagsFromOcr } from 'src/utils/tag-suggestion.js';
+import { upsertTags } from 'src/utils/tag.js';
 import { batched, isOcrEnabled } from 'src/utils/misc.js';
 
 @Injectable()
@@ -46,6 +48,18 @@ export class OcrService extends BaseService {
     const ocrResults = await this.machineLearningRepository.ocr(asset.previewFile, machineLearning.ocr);
     const { ocrDataList, searchText } = this.parseOcrResults(id, ocrResults);
     await this.ocrRepository.upsert(id, ocrDataList, searchText);
+
+    // Meme-Vault: suggest tags from OCR text
+    try {
+      const suggestedTags = suggestTagsFromOcr(searchText, 5);
+      if (suggestedTags.length > 0) {
+        const tags = await upsertTags(this.tagRepository, { userId: asset.ownerId, tags: suggestedTags });
+        await this.tagRepository.replaceAssetTags(id, tags.map((tag) => tag.id));
+        this.logger.debug('Suggested ' + suggestedTags.length + ' tags from OCR for ' + id);
+      }
+    } catch (error) {
+      this.logger.warn('Failed to suggest tags from OCR for ' + id + ': ' + error);
+    }
 
     await this.assetRepository.upsertJobStatus({ assetId: id, ocrAt: new Date() });
 

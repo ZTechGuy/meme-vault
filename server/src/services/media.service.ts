@@ -44,6 +44,7 @@ import { checkFaceVisibility, checkOcrVisibility } from 'src/utils/editor.js';
 import { BaseConfig, ThumbnailConfig } from 'src/utils/media.js';
 import { mimeTypes } from 'src/utils/mime-types.js';
 import { batched, clamp } from 'src/utils/misc.js';
+import { computePerceptualHash } from 'src/utils/perceptual-hash.js';
 import { getOutputDimensions } from 'src/utils/transform.js';
 
 interface UpsertFileOptions {
@@ -225,6 +226,16 @@ export class MediaService extends BaseService {
 
     if (!asset.thumbhash || Buffer.compare(asset.thumbhash, thumbhash) !== 0) {
       await this.assetRepository.update({ id: asset.id, thumbhash });
+    }
+
+    // Meme-Vault: compute perceptual hash for duplicate detection
+    try {
+      if (asset.type === AssetType.Image && asset.originalPath) {
+        const phash = await computePerceptualHash(asset.originalPath);
+        await this.assetRepository.update({ id: asset.id, perceptualHash: phash });
+      }
+    } catch (error) {
+      this.logger.warn('Failed to compute perceptual hash for ' + asset.id + ': ' + error);
     }
 
     return JobStatus.Success;
