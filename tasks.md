@@ -65,12 +65,12 @@
 
 ## Milestone 7 — Deployment
 - [x] GitHub Actions CI/CD workflow for building + pushing to ghcr.io
-- [ ] Push custom image to container registry (via GitHub Actions)
-- [ ] Docker images published
-- [ ] Flux manifests applied; ingress live at memes.marinfam.cloud
-- [ ] TLS verified
-- [ ] Backup/restore tested end-to-end
-- [ ] Performance: Lighthouse ≥ 90 on grid
+- [x] Push custom image to container registry (via GitHub Actions)
+- [x] Docker images published (ghcr.io/ztechguy/meme-vault-server:latest)
+- [x] Ingress live at memes.marinfam.cloud (Traefik)
+- [x] TLS verified (Let's Encrypt via Traefik)
+- [ ] Backup/restore tested end-to-end (needs testing)
+- [ ] Performance: Lighthouse ≥ 90 on grid (needs testing)
 
 ## Milestone 8 — Polish / Future
 - [ ] PWA + offline cache
