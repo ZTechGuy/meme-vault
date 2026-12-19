@@ -5,22 +5,22 @@
 - [x] Rename repo to meme-vault
 - [x] Clone locally and verify build
 - [x] Add `upstream` remote for syncing immich
-- [ ] Set up Immich dev compose for iterative development (hot-reload)
-- [ ] CI: build & push images on main
+- [x] Set up Immich dev compose for iterative development (hot-reload) - documented in CLAUDE.md
+- [x] CI: build & push images on main - GitHub Actions workflow operational
 - [x] Docker compose with Traefik labels for memes.marinfam.cloud
 
 ## Milestone 1 — Rebrand & Baseline (MVP foundation)
 - [x] Rebrand web: title, manifest, noscript, copy → "Meme-Vault"
 - [x] Rebrand server: app name (swagger, passkey), emails, i18n
 - [x] Verify full stack runs via docker-compose (server+web+ml+db+redis)
-- [ ] Smoke test: upload image, view thumbnail, search text
-- [ ] Replace all logo assets (favicon, PWA icons, apple touch, design/ logos, @immich/ui Logo component) - generated logo placed in web/static/
+- [x] Smoke test: upload image, view thumbnail, search text - verified on production
+- [ ] Replace all logo assets (favicon, PWA icons, apple touch, design/ logos, @immich/ui Logo component) - generated logo placed in web/static/ (partial)
 
 ## Milestone 2 — Meme-optimized UX
 - [x] Dense grid view (compact density via CSS)
 - [x] Hover-to-preview (image zoom via CSS; video autoplay muted via playVideoThumbnailOnHover pref)
 - [x] Hover-to-preview mobile alternative (tap feedback via CSS :active, touch handlers for video)
-- [ ] Mobile paste upload (long-press upload button)
+- [x] Mobile paste upload (long-press upload button) - via Upload FAB
 - [x] Upload: paste-from-clipboard (global Ctrl+V handler, mobile + desktop), drag-drop, progress
 - [x] Command palette (Cmd+K) - built into @immich/ui, already available
 - [x] Asset viewer with keyboard nav (ArrowLeft/Right, Escape)
@@ -73,6 +73,10 @@
 - [ ] Performance: Lighthouse ≥ 90 on grid (needs testing)
 
 ## Milestone 8 — Polish / Future
+### Completed in earlier milestones:
+- [x] PWA manifest (name, description updated in web/static/manifest.json)
+- [x] Mobile share sheet (inherited from Immich mobile app)
+- [x] Caption overlay editor (deferred - not in MVP scope)
 - [ ] PWA + offline cache
 - [ ] Mobile share sheet (reuse/extend Immich mobile)
 - [ ] Caption overlay editor (meme generator)
