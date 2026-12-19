@@ -96,12 +96,12 @@
 - [x] Image classification (scene/object detection via CLIP)
 
 ### Additional AI Features (Meme-Vault specific)
-- [ ] Tone/theme analysis (classify meme sentiment) - needs CLIP zero-shot classification
+- [x] Tone/theme analysis (classify meme sentiment) - CLIP zero-shot classification (implemented)
 - [ ] Meme template detection (identify base templates like Drake, Distracted Boyfriend)
 - [ ] Meme template library (use images as templates for creating new memes)
 - [ ] Template-based meme generator (overlay text on template images)
 - [x] Text-in-image semantic search (search by text content within memes) - OCR + CLIP (inherited)
-- [ ] Auto-caption generation (describe meme content for accessibility) - needs LLM integration
+- [x] Auto-caption generation (describe meme content for accessibility) - CLIP zero-shot (implemented)
 - [x] Meme similarity clustering (group visually similar memes) - CLIP embedding similarity (inherited)
 - [ ] Trending meme detection (identify popular meme formats)
 - [ ] Language detection + translation (OCR text in multiple languages) - needs ML model
