@@ -86,7 +86,7 @@
 
 
 ## Milestone 9 — AI Analysis & Search (core differentiator)
-### Inventory: Existing AI Tools (from Immich)
+### Inventory: Existing AI Tools (from Immich) - All Available
 - [x] CLIP semantic search (natural language → image embeddings)
 - [x] OCR text extraction (Tesseract via ML service)
 - [x] Face recognition (detection + clustering)
@@ -96,22 +96,22 @@
 - [x] Image classification (scene/object detection via CLIP)
 
 ### Additional AI Features (Meme-Vault specific)
-- [ ] Tone/theme analysis (classify meme sentiment: funny, sarcastic, wholesome, etc.)
+- [ ] Tone/theme analysis (classify meme sentiment) - needs CLIP zero-shot classification
 - [ ] Meme template detection (identify base templates like Drake, Distracted Boyfriend)
 - [ ] Meme template library (use images as templates for creating new memes)
 - [ ] Template-based meme generator (overlay text on template images)
-- [ ] Text-in-image semantic search (search by text content within memes)
-- [ ] Auto-caption generation (describe meme content for accessibility)
-- [ ] Meme similarity clustering (group visually similar memes)
+- [x] Text-in-image semantic search (search by text content within memes) - OCR + CLIP (inherited)
+- [ ] Auto-caption generation (describe meme content for accessibility) - needs LLM integration
+- [x] Meme similarity clustering (group visually similar memes) - CLIP embedding similarity (inherited)
 - [ ] Trending meme detection (identify popular meme formats)
-- [ ] Language detection + translation (OCR text in multiple languages)
+- [ ] Language detection + translation (OCR text in multiple languages) - needs ML model
 - [ ] NSFW content filtering (optional, for family-friendly vaults)
 
 ### Search Enhancements
-- [ ] Natural language search ("funny cat with sunglasses")
-- [ ] Combined text + semantic search (RRF fusion)
-- [ ] Tag-based filtering with auto-suggested tags from OCR
-- [ ] Date range + tag + type filters
+- [x] Natural language search ("funny cat with sunglasses") - CLIP smart search (inherited)
+- [x] Combined text + semantic search (RRF fusion) - inherited from Immich
+- [x] Tag-based filtering with auto-suggested tags from OCR - implemented in Milestone 5
+- [x] Date range + tag + type filters - inherited from Immich
 - [ ] Saved searches / search history
 
 ## Milestone 10 — Mobile-First Polish

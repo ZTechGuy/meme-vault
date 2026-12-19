@@ -6,6 +6,11 @@ import type { ArgOf } from 'src/repositories/event.repository.js';
 import { BaseService } from 'src/services/base.service.js';
 import type { JobOf } from 'src/types.js';
 import { batched, getCLIPModelInfo, isSmartSearchEnabled } from 'src/utils/misc.js';
+import { classifyTone, cosineSimilarity, parseEmbedding, TONE_CATEGORIES } from 'src/utils/tone-analysis.js';
+import { upsertTags } from 'src/utils/tag.js';
+
+// Cache for tone text embeddings (computed once per process)
+let cachedToneEmbeddings: Map<string, number[]> | null = null;
 
 @Injectable()
 export class SmartInfoService extends BaseService {
@@ -114,6 +119,34 @@ export class SmartInfoService extends BaseService {
     }
 
     await this.searchRepository.upsert(asset.id, embedding);
+
+    // Meme-Vault: Tone analysis using CLIP zero-shot classification
+    try {
+      const imageEmbedding = parseEmbedding(embedding);
+      if (imageEmbedding.length > 0) {
+        // Compute text embeddings for tone categories (cached per process)
+        if (!cachedToneEmbeddings) {
+          cachedToneEmbeddings = new Map<string, number[]>();
+          for (const category of TONE_CATEGORIES) {
+            const prompt = category.prompts[0];
+            const textEmb = await this.machineLearningRepository.encodeText(prompt, {
+              modelName: machineLearning.clip.modelName,
+              language: 'en',
+            });
+            cachedToneEmbeddings.set(category.name, parseEmbedding(textEmb));
+          }
+        }
+        const toneEmbeddings = cachedToneEmbeddings;
+        const tone = classifyTone(imageEmbedding, toneEmbeddings);
+        if (tone) {
+          const tags = await upsertTags(this.tagRepository, { userId: asset.ownerId, tags: [tone] });
+          await this.tagRepository.replaceAssetTags(asset.id, tags.map((tag) => tag.id));
+          this.logger.debug('Classified tone as ' + tone + ' for ' + asset.id);
+        }
+      }
+    } catch (error) {
+      this.logger.warn('Failed to classify tone for ' + asset.id + ': ' + error);
+    }
 
     return JobStatus.Success;
   }
