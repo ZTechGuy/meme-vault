@@ -10,6 +10,7 @@
   import { Alert, CommandPaletteDefaultProvider, Container } from '@immich/ui';
   import {
     mdiAccountOutline,
+    mdiAutoFix,
     mdiBackupRestore,
     mdiBellOutline,
     mdiBookshelf,
@@ -32,8 +33,8 @@
   import type { Component } from 'svelte';
   import { t } from 'svelte-i18n';
   import type { PageData } from './$types';
-  import AuthSettings from './AuthSettings.svelte';
-  import BackupSettings from './BackupSettings.svelte';
+  import AiSettings from './AiSettings.svelte';
+import AuthSettings from './AuthSettings.svelte';  import BackupSettings from './BackupSettings.svelte';
   import FFmpegSettings from './FFmpegSettings.svelte';
   import ImageSettings from './ImageSettings.svelte';
   import IntegrityChecksSettings from './IntegrityChecksSettings.svelte';
@@ -67,6 +68,13 @@
     key: string;
     icon: string;
   }> = [
+    {
+      component: AiSettings,
+      title: $t('admin.ai_settings'),
+      subtitle: $t('admin.ai_settings_description'),
+      key: 'ai',
+      icon: mdiAutoFix,
+    },
     {
       component: AuthSettings,
       title: $t('admin.authentication_settings'),

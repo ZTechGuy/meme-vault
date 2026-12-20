@@ -7,6 +7,7 @@ import {
   StorageTemplatePreviewDto,
   StorageTemplatePreviewResponseDto,
 } from 'src/dtos/config.dto.js';
+import { AiConfigDto, AiModelsRequestDto, AiModelsResponseDto } from 'src/dtos/ai-config.dto.js';
 import { ApiTag, Permission } from 'src/enum.js';
 import { Authenticated } from 'src/middleware/auth.guard.js';
 import { StorageTemplateService } from 'src/services/storage-template.service.js';
@@ -51,6 +52,40 @@ export class ConfigAdminController {
   })
   updateAdminConfig(@Body() dto: AdminConfigDto): Promise<AdminConfigDto> {
     return this.service.updateAdminConfig(dto);
+  }
+
+  @Get('ai')
+  @Authenticated({ permission: Permission.AdminConfigRead, admin: true })
+  @Endpoint({
+    summary: 'Get the AI configuration',
+    description: 'Retrieve the AI enrichment configuration.',
+    history: HistoryBuilder.v4().alpha('v4.0.0'),
+  })
+  getAiConfig(): Promise<AiConfigDto> {
+    return this.service.getAiConfig();
+  }
+
+  @Put('ai')
+  @Authenticated({ permission: Permission.AdminConfigUpdate, admin: true })
+  @Endpoint({
+    summary: 'Update the AI configuration',
+    description: 'Update the AI enrichment configuration.',
+    history: HistoryBuilder.v4().alpha('v4.0.0'),
+  })
+  updateAiConfig(@Body() dto: AiConfigDto): Promise<AiConfigDto> {
+    return this.service.updateAiConfig(dto);
+  }
+
+  @Post('ai/models')
+  @Authenticated({ permission: Permission.AdminConfigUpdate, admin: true })
+  @HttpCode(HttpStatus.OK)
+  @Endpoint({
+    summary: 'List available AI models',
+    description: 'Fetch model IDs from an OpenAI-compatible endpoint.',
+    history: HistoryBuilder.v4().alpha('v4.0.0'),
+  })
+  getAiModels(@Body() dto: AiModelsRequestDto): Promise<AiModelsResponseDto> {
+    return this.service.getAiModels(dto);
   }
 
   @Get('storage-template')

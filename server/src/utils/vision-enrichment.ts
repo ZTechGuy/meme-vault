@@ -35,11 +35,34 @@ export const getVisionConfig = (): VisionConfig | null => {
   const apiUrl = process.env.VISION_API_URL?.trim();
   const apiKey = process.env.VISION_API_KEY?.trim();
   const model = process.env.VISION_MODEL?.trim();
-  if (!apiUrl || !apiKey || !model) {
+  if (!apiUrl || !model) {
     return null;
   }
 
-  return { apiUrl: apiUrl.replace(/\/+$/, ''), apiKey, model };
+  return { apiUrl: apiUrl.replace(/\/+$/, ''), apiKey: apiKey ?? '', model };
+};
+
+export const getVisionConfigFromAiConfig = (stored: {
+  enabled: boolean;
+  baseUrl: string;
+  apiKey: string;
+  visionModel: string;
+} | null): VisionConfig | null => {
+  if (!stored) {
+    return getVisionConfig();
+  }
+
+  if (!stored.enabled) {
+    return null;
+  }
+
+  const apiUrl = stored.baseUrl?.trim();
+  const model = stored.visionModel?.trim();
+  if (!apiUrl || !model) {
+    return null;
+  }
+
+  return { apiUrl: apiUrl.replace(/\/+$/, ''), apiKey: stored.apiKey?.trim() ?? '', model };
 };
 
 export const normalizeVisionTag = (value: string): string => {

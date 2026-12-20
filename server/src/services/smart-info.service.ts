@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { readFile } from 'node:fs/promises';
 import { OnEvent, OnJob } from 'src/decorators.js';
 import { SystemConfig } from 'src/dtos/config.dto.js';
-import { AssetVisibility, DatabaseLock, ImmichWorker, JobName, JobStatus, QueueName } from 'src/enum.js';
+import { AssetVisibility, DatabaseLock, ImmichWorker, JobName, JobStatus, QueueName, SystemMetadataKey } from 'src/enum.js';
 import type { ArgOf } from 'src/repositories/event.repository.js';
 import { BaseService } from 'src/services/base.service.js';
 import type { JobOf } from 'src/types.js';
@@ -11,7 +11,7 @@ import { batched, getCLIPModelInfo, isSmartSearchEnabled } from 'src/utils/misc.
 import { upsertTags } from 'src/utils/tag.js';
 import { classifyTone, parseEmbedding, TONE_CATEGORIES } from 'src/utils/tone-analysis.js';
 import {
-  getVisionConfig,
+  getVisionConfigFromAiConfig,
   parseVisionResponse,
   VISION_SYSTEM_PROMPT,
   VISION_USER_PROMPT,
@@ -168,7 +168,8 @@ export class SmartInfoService extends BaseService {
   }
 
   private async enrichWithVision(id: string, ownerId: string, previewPath: string): Promise<void> {
-    const config = getVisionConfig();
+    const stored = await this.systemMetadataRepository.get(SystemMetadataKey.AiConfig);
+    const config = getVisionConfigFromAiConfig(stored);
     if (!config) {
       return;
     }
@@ -179,7 +180,7 @@ export class SmartInfoService extends BaseService {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${config.apiKey}`,
+        ...(config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : {}),
       },
       body: JSON.stringify({
         model: config.model,

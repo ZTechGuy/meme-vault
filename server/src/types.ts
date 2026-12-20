@@ -559,6 +559,13 @@ export interface SystemMetadata extends Record<SystemMetadataKey, Record<string,
   [SystemMetadataKey.VersionCheckState]: VersionCheckMetadata;
   [SystemMetadataKey.MemoriesState]: MemoriesState;
   [SystemMetadataKey.IntegrityChecksumCheckpoint]: { date?: string };
+  [SystemMetadataKey.AiConfig]: {
+    enabled: boolean;
+    baseUrl: string;
+    apiKey: string;
+    visionModel: string;
+    textModel: string;
+  };
 }
 
 export type UserPreferences = {
