@@ -1,18 +1,25 @@
 import { Injectable } from '@nestjs/common';
+import { readFile } from 'node:fs/promises';
 import { OnEvent, OnJob } from 'src/decorators.js';
 import { SystemConfig } from 'src/dtos/config.dto.js';
 import { AssetVisibility, DatabaseLock, ImmichWorker, JobName, JobStatus, QueueName } from 'src/enum.js';
 import type { ArgOf } from 'src/repositories/event.repository.js';
 import { BaseService } from 'src/services/base.service.js';
 import type { JobOf } from 'src/types.js';
+import { updateLockedColumns } from 'src/utils/database.js';
 import { batched, getCLIPModelInfo, isSmartSearchEnabled } from 'src/utils/misc.js';
-import { classifyTone, cosineSimilarity, parseEmbedding, TONE_CATEGORIES } from 'src/utils/tone-analysis.js';
-import { CAPTION_TEMPLATES, generateAutoCaption } from 'src/utils/auto-caption.js';
 import { upsertTags } from 'src/utils/tag.js';
+import { classifyTone, parseEmbedding, TONE_CATEGORIES } from 'src/utils/tone-analysis.js';
+import {
+  getVisionConfig,
+  parseVisionResponse,
+  VISION_SYSTEM_PROMPT,
+  VISION_USER_PROMPT,
+  visionImageMimeType,
+} from 'src/utils/vision-enrichment.js';
 
 // Cache for tone text embeddings (computed once per process)
 let cachedToneEmbeddings: Map<string, number[]> | null = null;
-let cachedCaptionEmbeddings: Map<string, number[]> | null = null;
 
 @Injectable()
 export class SmartInfoService extends BaseService {
@@ -142,36 +149,95 @@ export class SmartInfoService extends BaseService {
         const tone = classifyTone(imageEmbedding, toneEmbeddings);
         if (tone) {
           const tags = await upsertTags(this.tagRepository, { userId: asset.ownerId, tags: [tone] });
-          await this.tagRepository.replaceAssetTags(asset.id, tags.map((tag) => tag.id));
+          await this.tagRepository.upsertAssetIds(tags.map((tag) => ({ assetId: asset.id, tagId: tag.id })));
           this.logger.debug('Classified tone as ' + tone + ' for ' + asset.id);
-        }
-
-        // Meme-Vault: Auto-caption generation using CLIP zero-shot
-        try {
-          if (!cachedCaptionEmbeddings) {
-            cachedCaptionEmbeddings = new Map<string, number[]>();
-            for (const caption of CAPTION_TEMPLATES) {
-              const textEmb = await this.machineLearningRepository.encodeText(caption, {
-                modelName: machineLearning.clip.modelName,
-                language: 'en',
-              });
-              cachedCaptionEmbeddings.set(caption, parseEmbedding(textEmb));
-            }
-          }
-          const caption = generateAutoCaption(imageEmbedding, cachedCaptionEmbeddings);
-          if (caption) {
-            this.logger.debug('Auto-caption for ' + asset.id + ': ' + caption);
-            // Store caption as a tag for searchability
-            await upsertTags(this.tagRepository, { userId: asset.ownerId, tags: ['caption:' + caption] });
-          }
-        } catch (error) {
-          this.logger.warn('Failed to generate auto-caption for ' + asset.id + ': ' + error);
         }
       }
     } catch (error) {
       this.logger.warn('Failed to classify tone for ' + asset.id + ': ' + error);
     }
 
+    try {
+      await this.enrichWithVision(asset.id, asset.ownerId, previewFile.path);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.warn(`Vision enrichment failed for ${asset.id}: ${message}`);
+    }
+
     return JobStatus.Success;
+  }
+
+  private async enrichWithVision(id: string, ownerId: string, previewPath: string): Promise<void> {
+    const config = getVisionConfig();
+    if (!config) {
+      return;
+    }
+
+    const buffer = await readFile(previewPath);
+    const dataUrl = `data:${visionImageMimeType(previewPath)};base64,${buffer.toString('base64')}`;
+    const response = await fetch(`${config.apiUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${config.apiKey}`,
+      },
+      body: JSON.stringify({
+        model: config.model,
+        messages: [
+          { role: 'system', content: VISION_SYSTEM_PROMPT },
+          {
+            role: 'user',
+            content: [
+              { type: 'text', text: VISION_USER_PROMPT },
+              { type: 'image_url', image_url: { url: dataUrl } },
+            ],
+          },
+        ],
+        temperature: 0.2,
+        max_tokens: 4000,
+      }),
+      signal: AbortSignal.timeout(120_000),
+    });
+
+    if (!response.ok) {
+      const body = await response.text().catch(() => '');
+      throw new Error(`Vision API request failed (${response.status}): ${body.slice(0, 200)}`);
+    }
+
+    const payload = (await response.json()) as {
+      choices?: {
+        message?: { content?: unknown };
+        finish_reason?: string;
+      }[];
+    };
+    const content = payload.choices?.[0]?.message?.content;
+    const text =
+      typeof content === 'string'
+        ? content
+        : Array.isArray(content)
+          ? (content as (string | { text?: string })[])
+              .map((part) => (typeof part === 'string' ? part : (part?.text ?? '')))
+              .join('')
+          : '';
+    const enrichment = parseVisionResponse(text);
+    if (!enrichment) {
+      throw new Error('Vision API returned an unparseable response');
+    }
+
+    if (enrichment.caption) {
+      await this.assetRepository.upsertExif({
+        exif: updateLockedColumns({ assetId: id, description: enrichment.caption }),
+        lockedPropertiesBehavior: 'append',
+      });
+    }
+
+    if (enrichment.tags.length > 0) {
+      const tags = await upsertTags(this.tagRepository, { userId: ownerId, tags: enrichment.tags });
+      await this.tagRepository.upsertAssetIds(tags.map((tag) => ({ assetId: id, tagId: tag.id })));
+    }
+
+    this.logger.log(
+      `Vision enrichment for ${id}: ${enrichment.tags.length} tag(s), ${enrichment.caption ? 'caption saved' : 'no caption'}`,
+    );
   }
 }
