@@ -101,7 +101,8 @@
 - [ ] Meme template library (use images as templates for creating new memes)
 - [ ] Template-based meme generator (overlay text on template images)
 - [x] Text-in-image semantic search (search by text content within memes) - OCR + CLIP (inherited)
-- [x] Auto-caption generation (describe meme content for accessibility) - CLIP zero-shot (implemented)
+- [x] Auto-caption generation (describe meme content for accessibility) - vision LLM (Gemini via LiteLLM) writes thorough caption to `asset_exif.description` and appends 12-20 descriptive tags; OCR auto-tags disabled (OCR text still stored for search)
+- [x] Fix tag merging: tone/vision tags append via `upsertAssetIds` instead of replacing existing asset tags
 - [x] Meme similarity clustering (group visually similar memes) - CLIP embedding similarity (inherited)
 - [ ] Trending meme detection (identify popular meme formats)
 - [ ] Language detection + translation (OCR text in multiple languages) - needs ML model
@@ -110,7 +111,7 @@
 ### Search Enhancements
 - [x] Natural language search ("funny cat with sunglasses") - CLIP smart search (inherited)
 - [x] Combined text + semantic search (RRF fusion) - inherited from Immich
-- [x] Tag-based filtering with auto-suggested tags from OCR - implemented in Milestone 5
+- [x] Tag-based filtering with vision-LLM generated tags (OCR keyword auto-tags removed as noisy)
 - [x] Date range + tag + type filters - inherited from Immich
 - [ ] Saved searches / search history
 

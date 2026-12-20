@@ -6,7 +6,13 @@
 
 ## Patterns That Worked
 
-(To be populated as we iterate.)
+### Vision LLM Meme Enrichment
+- `SmartInfoService.handleEncodeClip` calls `enrichWithVision` after CLIP/tone classification, guarded by `VISION_API_URL`, `VISION_API_KEY`, `VISION_MODEL` env vars (from gitignored `.env`, injected via `env_file`).
+- Uses LiteLLM endpoint `https://llm-router.marinfam.cloud/v1`, model `google/gemini-helium` (not `-latest`), `temperature: 0.2`, `max_tokens: 4000` (reasoning tokens require headroom).
+- Writes 2-4 sentence caption to `asset_exif.description` (`upsertExif` + `updateLockedColumns` with `lockedPropertiesBehavior: 'append'`) and appends up to 20 normalized tags via `upsertTags` + `tagRepository.upsertAssetIds`.
+- `parseVisionResponse` tolerates code fences and truncated JSON (long collages can hit `finish_reason: length`).
+- Requeue all assets with `PUT /api/jobs/smartSearch` body `{"command":"start","force":true}`.
+- Never use `tagRepository.replaceAssetTags` from multiple services: tone, OCR, and vision passes overwrite each other. Always append with `upsertAssetIds`.
 
 ## Integration Gotchas
 
