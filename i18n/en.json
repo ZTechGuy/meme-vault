@@ -51,6 +51,8 @@
     "ai_enabled_description": "Use the configured LLM to generate captions and tags for memes",
     "ai_load_models": "Load models",
     "ai_no_models": "No models loaded",
+    "ai_rerun_enrichment": "Re-run enrichment",
+    "ai_rerun_enrichment_description": "Requeue smart search to regenerate captions and tags for all memes",
     "ai_settings": "AI Settings",
     "ai_settings_description": "Configure an OpenAI-compatible LLM for meme enrichment",
     "ai_text_model": "Text model",

@@ -24,7 +24,7 @@
   let models = $state<string[]>([]);
   let modelsLoading = $state(false);
   let modelsError = $state('');
-
+  let rerunning = $state(false);
   const uniqueModelOptions = $derived.by(() => {
     const values = new Set(models);
     if (config?.visionModel) {
@@ -92,6 +92,28 @@
       toastManager.danger(error instanceof Error ? error.message : $t('errors.unable_to_save_settings'));
     } finally {
       saving = false;
+    }
+  };
+
+  const rerunEnrichment = async () => {
+    rerunning = true;
+    try {
+      const response = await fetch('/api/jobs/smartSearch', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ command: 'start', force: true }),
+      });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(data?.message || `Request failed (${response.status})`);
+      }
+
+      toastManager.primary($t('settings_saved'));
+    } catch (error) {
+      toastManager.danger(error instanceof Error ? error.message : $t('errors.unable_to_save_settings'));
+    } finally {
+      rerunning = false;
     }
   };
 
@@ -178,6 +200,16 @@
             options={textOptions}
             name="ai-text-model"
           />
+
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-medium text-primary">{$t('admin.ai_rerun_enrichment')}</p>
+              <p class="text-sm immich-form-label">{$t('admin.ai_rerun_enrichment_description')}</p>
+            </div>
+            <Button size="small" shape="round" disabled={rerunning} onclick={() => void rerunEnrichment()}>
+              {rerunning ? $t('loading') : $t('admin.ai_rerun_enrichment')}
+            </Button>
+          </div>
 
           <div class="mt-8 flex justify-end gap-2">
             <Button size="small" shape="round" disabled={saving} onclick={() => void save()}>
