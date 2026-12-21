@@ -36,6 +36,14 @@
 - Computing perceptual hashes on thousands of images serially is slow.
 - **Solution:** Batch pHash jobs (10 at a time); consider GPU acceleration if available.
 
+## Recent Learnings
+
+### Admin AI Settings
+- Dedicated DB-backed AI config stored in `system_metadata.ai-config`, exposed via `/api/admin/config/ai` and model listing via `/api/admin/config/ai/models`.
+- Vision enrichment now reads stored AI config and falls back to `VISION_API_*` env vars when unset.
+- Text model field is reserved for future text inference; vision model generates both caption and tags.
+- Smart search remains CLIP-based and returns nearest neighbors without a similarity cutoff, so exact caption/tag terms may require metadata filters or future hybrid search.
+
 ## Code Examples (Reusable Patterns)
 
 (To be populated with snippets of patterns that worked well.)

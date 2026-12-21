@@ -137,3 +137,8 @@
 - [x] POST `/api/admin/config/ai/models` to list OpenAI-compatible models
 - [x] Admin UI section "AI Settings" for endpoint, API key, model selection (mobile-first)
 - [x] Vision enrichment reads stored AI config, env fallback when unset
+
+## Milestone 12 — Search Improvements
+- [ ] Hybrid search: combine CLIP semantic results with exact caption/tag/OCR matches
+- [ ] Separate/requeue AI caption+tag generation independently of CLIP smart search
+- [ ] Agentic natural-language search using text inference endpoint (future)
