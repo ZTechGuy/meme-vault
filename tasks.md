@@ -133,7 +133,7 @@
 - Keep milestones ordered; don't skip.
 
 ## Milestone 11 — Admin AI Settings
-- [ ] Dedicated DB-backed AI config (`system_metadata.ai-config`) with GET/PUT `/api/admin/config/ai`
-- [ ] POST `/api/admin/config/ai/models` to list OpenAI-compatible models
-- [ ] Admin UI section "AI Settings" for endpoint, API key, model selection (mobile-first)
-- [ ] Vision enrichment reads stored AI config, env fallback when unset
+- [x] Dedicated DB-backed AI config (`system_metadata.ai-config`) with GET/PUT `/api/admin/config/ai`
+- [x] POST `/api/admin/config/ai/models` to list OpenAI-compatible models
+- [x] Admin UI section "AI Settings" for endpoint, API key, model selection (mobile-first)
+- [x] Vision enrichment reads stored AI config, env fallback when unset
