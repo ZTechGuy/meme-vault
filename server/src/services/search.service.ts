@@ -290,11 +290,26 @@ export class SearchService extends BaseService {
     ]);
 
     // no cursor until a rank-aware pagination strategy for smart search is decided
-    const { items } = await this.searchRepository.searchSmartV3(
+    const smartResult = await this.searchRepository.searchSmartV3(
       { take: dto.size },
       { filter, withExif: dto.withExif, embedding },
       scope,
     );
+
+    let items = smartResult.items;
+
+    // Hybridize semantic results with exact caption/description matches so
+    // names and phrases present in AI-generated captions are not buried.
+    if (dto.query) {
+      const textResult = await this.searchRepository.searchMetadataV3(
+        { take: dto.size },
+        { filter: { ...filter, description: { like: dto.query } }, withExif: dto.withExif },
+        scope,
+      );
+
+      const exactIds = new Set(textResult.items.map((item) => item.id));
+      items = [...textResult.items, ...items.filter((item) => !exactIds.has(item.id))].slice(0, dto.size);
+    }
 
     return this.mapResponse(items, { auth });
   }
